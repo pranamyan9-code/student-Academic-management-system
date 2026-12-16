@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Examination Dashboard — Vanguard ERP</title>
+  <link rel="stylesheet" th:href="@{/css/erp.css}" />
+</head>
+<body>
+  <div class="erp-shell">
+    <aside class="erp-sidebar">
+      <div><h3>Vanguard ERP</h3><p style="font-size:12px; color:#94a3b8;">Examination Portal</p></div>
+      <form th:action="@{/logout}" method="post"><button type="submit" class="btn">Sign Out</button></form>
+    </aside>
+    <main class="erp-main">
+      <h1>Examination Marks &amp; Grade Publishing</h1>
+      <div class="erp-card">
+        <h3>Record Marks</h3>
+        <form th:action="@{/dashboard/examination/marks}" method="post" style="display:flex; gap:10px; flex-wrap:wrap;">
+          <select name="studentId">
+            <option th:each="st : ${students}" th:value="${st.id}" th:text="${st.rollNumber + ' - ' + st.fullName}"></option>
+          </select>
+          <select name="subjectId">
+            <option th:each="sub : ${subjects}" th:value="${sub.id}" th:text="${sub.code + ' - ' + sub.name}"></option>
+          </select>
+          <input type="number" min="0" max="40" name="internalMarks" placeholder="Internal (40)" required />
+          <input type="number" min="0" max="60" name="externalMarks" placeholder="External (60)" required />
+          <button type="submit" class="btn">Save &amp; Grade</button>
+        </form>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

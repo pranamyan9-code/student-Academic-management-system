@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vanguard Academic ERP — Role Portals</title>
+  <link rel="stylesheet" th:href="@{/css/erp.css}" />
+</head>
+<body>
+  <main style="max-width:1120px; margin:40px auto; padding:0 20px;">
+    <h1>Vanguard Institute of Technology — Student Management System</h1>
+    <p style="color:#475569;">Select your institutional portal to authenticate securely with Spring Security &amp; BCrypt.</p>
+    <div class="erp-grid" style="margin-top:24px;">
+      <a th:each="r : ${roles}" th:href="@{'/portal/' + ${#strings.toLowerCase(r.name())} + '/login'}"
+         class="erp-card" style="text-decoration:none; color:inherit;">
+        <h3 th:text="${r.name()} + ' Portal'">Portal</h3>
+        <p style="font-size:13px; color:#64748b;">Role-protected workspace</p>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title th:text="${portalRole} + ' Portal Login — Vanguard ERP'">Portal Login</title>
+  <link rel="stylesheet" th:href="@{/css/erp.css}" />
+</head>
+<body>
+  <main style="max-width:420px; margin:72px auto; padding:0 16px;">
+    <div class="erp-card">
+      <a th:href="@{/portals}" style="font-size:12px; color:#1e3a8a;">Back to All Portals</a>
+      <h2 th:text="${portalRole} + ' Secure Login'">Portal Login</h2>
+      <p th:if="${param.mismatch}" style="color:#b91c1c; font-size:13px;">
+        Account role does not match this portal.
+      </p>
+      <form th:action="@{/perform-login}" method="post" style="display:flex; flex-direction:column; gap:12px; margin-top:16px;">
+        <input type="hidden" name="portalRole" th:value="${portalRole.name()}" />
+        <label style="font-size:12px; font-weight:600;">Username
+          <input type="text" name="username" required style="width:100%; margin-top:4px;" />
+        </label>
+        <label style="font-size:12px; font-weight:600;">Password
+          <input type="password" name="password" required style="width:100%; margin-top:4px;" />
+        </label>
+        <button type="submit" class="btn">Sign In</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

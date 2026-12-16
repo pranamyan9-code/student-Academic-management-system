@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Principal Dashboard — Vanguard ERP</title>
+  <link rel="stylesheet" th:href="@{/css/erp.css}" />
+</head>
+<body>
+  <div class="erp-shell">
+    <aside class="erp-sidebar">
+      <div>
+        <h3>Vanguard ERP</h3>
+        <p style="font-size:12px; color:#94a3b8;">Principal Governance</p>
+      </div>
+      <form th:action="@{/logout}" method="post">
+        <button type="submit" class="btn">Sign Out</button>
+      </form>
+    </aside>
+    <main class="erp-main">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h1>Principal Executive Overview</h1>
+        <div style="display:flex; gap:8px;">
+          <a th:href="@{/reports/students.pdf}" class="btn">Download PDF</a>
+          <a th:href="@{/reports/students.xlsx}" class="btn">Download Excel</a>
+        </div>
+      </div>
+      <div class="erp-grid">
+        <div class="erp-card"><div>Total Students</div><strong th:text="${studentCount}">0</strong></div>
+        <div class="erp-card"><div>Departments</div><strong th:text="${departmentCount}">0</strong></div>
+      </div>
+      <div class="erp-card">
+        <h3>Departments</h3>
+        <table>
+          <thead><tr><th>Code</th><th>Name</th><th>HOD</th><th>Building</th></tr></thead>
+          <tbody>
+            <tr th:each="d : ${departments}">
+              <td th:text="${d.code}">CSE</td>
+              <td th:text="${d.name}">Computer Science</td>
+              <td th:text="${d.hodName}">HOD</td>
+              <td th:text="${d.building}">Block</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

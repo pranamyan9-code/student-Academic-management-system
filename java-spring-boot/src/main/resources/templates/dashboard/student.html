@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Dashboard — Vanguard ERP</title>
+  <link rel="stylesheet" th:href="@{/css/erp.css}" />
+</head>
+<body>
+  <div class="erp-shell">
+    <aside class="erp-sidebar">
+      <div><h3>Vanguard ERP</h3><p style="font-size:12px; color:#94a3b8;">Student Portal</p></div>
+      <form th:action="@{/logout}" method="post"><button type="submit" class="btn">Sign Out</button></form>
+    </aside>
+    <main class="erp-main">
+      <h1 th:text="${student.fullName + ' (' + student.rollNumber + ')'}">Student</h1>
+      <div class="erp-card">
+        <h3>Published Examination Results</h3>
+        <table>
+          <thead><tr><th>Subject</th><th>Total</th><th>Grade</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr th:each="r : ${results}">
+              <td th:text="${r.subject.code + ' - ' + r.subject.name}">CS501</td>
+              <td th:text="${r.totalMarks}">85</td>
+              <td th:text="${r.grade}">A+</td>
+              <td th:text="${r.resultStatus}">PASS</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Faculty Dashboard — Vanguard ERP</title>
+  <link rel="stylesheet" th:href="@{/css/erp.css}" />
+</head>
+<body>
+  <div class="erp-shell">
+    <aside class="erp-sidebar">
+      <div><h3>Vanguard ERP</h3><p style="font-size:12px; color:#94a3b8;">Faculty Portal</p></div>
+      <form th:action="@{/logout}" method="post"><button type="submit" class="btn">Sign Out</button></form>
+    </aside>
+    <main class="erp-main">
+      <h1>Faculty Attendance &amp; Instruction</h1>
+      <div class="erp-card">
+        <h3>Mark Attendance</h3>
+        <form th:action="@{/dashboard/faculty/attendance}" method="post" style="display:flex; gap:10px; flex-wrap:wrap;">
+          <select name="subjectId">
+            <option th:each="sub : ${subjects}" th:value="${sub.id}" th:text="${sub.code + ' - ' + sub.name}"></option>
+          </select>
+          <select name="studentId">
+            <option th:each="st : ${students}" th:value="${st.id}" th:text="${st.rollNumber + ' - ' + st.fullName}"></option>
+          </select>
+          <select name="status">
+            <option value="PRESENT">PRESENT</option>
+            <option value="ABSENT">ABSENT</option>
+            <option value="LATE">LATE</option>
+          </select>
+          <button type="submit" class="btn">Save Attendance</button>
+        </form>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

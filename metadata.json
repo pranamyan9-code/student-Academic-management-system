@@ -1,0 +1,6 @@
+{
+  "name": "Vanguard Academic ERP — Student Management System",
+  "description": "Enterprise multi-role college Student Management System with role-specific portals for Principal, HOD, Faculty, Student, Library, Accounts, Examination, and Admin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

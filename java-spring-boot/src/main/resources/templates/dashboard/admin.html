@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard — Vanguard ERP</title>
+  <link rel="stylesheet" th:href="@{/css/erp.css}" />
+</head>
+<body>
+  <div class="erp-shell">
+    <aside class="erp-sidebar">
+      <div><h3>Vanguard ERP</h3><p style="font-size:12px; color:#94a3b8;">Admin Console</p></div>
+      <form th:action="@{/logout}" method="post"><button type="submit" class="btn">Sign Out</button></form>
+    </aside>
+    <main class="erp-main">
+      <h1>System Administration &amp; Role Management</h1>
+      <div class="erp-card">
+        <h3>Create User</h3>
+        <form th:action="@{/dashboard/admin/users}" method="post" style="display:flex; gap:10px; flex-wrap:wrap;">
+          <input type="text" name="username" placeholder="Username" required />
+          <input type="email" name="email" placeholder="Email" required />
+          <input type="text" name="fullName" placeholder="Full Name" required />
+          <select name="role">
+            <option value="FACULTY">FACULTY</option>
+            <option value="HOD">HOD</option>
+            <option value="STUDENT">STUDENT</option>
+            <option value="LIBRARY">LIBRARY</option>
+            <option value="ACCOUNTS">ACCOUNTS</option>
+            <option value="EXAMINATION">EXAMINATION</option>
+            <option value="PRINCIPAL">PRINCIPAL</option>
+            <option value="ADMIN">ADMIN</option>
+          </select>
+          <input type="password" name="password" placeholder="Password" required />
+          <button type="submit" class="btn">Create User</button>
+        </form>
+      </div>
+      <div class="erp-card">
+        <h3>Audit Logs</h3>
+        <table>
+          <thead><tr><th>Time</th><th>User</th><th>Role</th><th>Action</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr th:each="l : ${auditLogs}">
+              <td th:text="${l.createdAt}">Now</td>
+              <td th:text="${l.username}">admin</td>
+              <td th:text="${l.role}">ADMIN</td>
+              <td th:text="${l.action}">LOGIN</td>
+              <td th:text="${l.details}">Details</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
